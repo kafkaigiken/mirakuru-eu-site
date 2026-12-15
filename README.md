@@ -13,10 +13,12 @@ details.
 | --- | --- |
 | `index.md` | The homepage content (the **Consulting**, **Projects** and **Products** sections). |
 | `_data/company.yml` | Company legal details (name, address, registration number, VAT number) shown in the footer. **Edit these here — nowhere else.** |
-| `_includes/header.html` | The header / wordmark (swap for a logo later). |
+| `_includes/header.html` | The header, which shows the logo. |
 | `_includes/footer.html` | The footer, which renders `_data/company.yml`. |
 | `_layouts/default.html` | The page shell that stitches header + content + footer together. |
 | `assets/css/style.css` | All styling. |
+| `assets/images/` | The header logo, the SVG icon and the Apple touch icon. |
+| `favicon.ico` | The icon for browsers that do not support SVG icons. |
 | `_config.yml` | Site-wide settings. |
 | `CNAME` | Binds the `mirakuru.eu` custom domain. **Do not delete.** |
 
@@ -98,4 +100,10 @@ is what the `CNAME` file provides).
 - **Company address / registration / VAT number:** edit `_data/company.yml`.
 - **Page text (Consulting, Projects, Products):** edit `index.md`.
 - **Look and feel:** edit `assets/css/style.css`.
-- **Replace the wordmark with a logo:** see the comment in `_includes/header.html`.
+- **Logo:** replace `assets/images/mirakuru-logo-horizontal.svg`.
+- **Icon:** replace `assets/images/mirakuru-icon.svg`, then regenerate the two
+  files made from it (requires `rsvg-convert` and ImageMagick):
+  ```bash
+  rsvg-convert -w 180 -h 180 assets/images/mirakuru-icon.svg -o assets/images/apple-touch-icon.png
+  convert assets/images/apple-touch-icon.png -define icon:auto-resize=48,32,16 favicon.ico
+  ```
